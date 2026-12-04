@@ -27,6 +27,13 @@ export const CHANGE_TYPE_LABELS: Record<ChangeType, string> = {
 // 최신순(위가 최신). 새 릴리즈는 이 배열 맨 앞에 추가한다.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-04',
+    title: '플러스 구독을 앱 안에서 바꿀 수 있어요',
+    items: [
+      { type: 'improved', text: "iPhone에서 내 정보 › 이용권의 '구독 해지·변경'을 누르면 설정으로 나가지 않고 앱 안에서 바로 구독을 바꾸거나 해지할 수 있어요." },
+    ],
+  },
+  {
     date: '2026-11-01',
     title: '바뀐 개인정보 처리방침을 적용했어요',
     items: [
