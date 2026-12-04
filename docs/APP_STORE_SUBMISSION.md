@@ -14,6 +14,8 @@
 > 2026-10-22 웹 본 주소를 `https://caretable.kr` 로 옮겼다 — 아래 `api.kcalai.link/...` URL 은 경로 그대로 caretable.kr 로 302 되어 그대로 열린다. 다음 버전을 낼 때 지원·처리방침 URL 을 caretable.kr 로 바꾼다(지원 URL 은 버전 단위). → 2026-11-10 1.0.1 에 반영.
 >
 > 2026-11-10 **1.0.1 제출 준비(ASC API) — 제출은 아직 안 했다.** 버전 1.0.1 생성(`PREPARE_FOR_SUBMISSION`, 승인 후 자동 출시) → 빌드 12(앱 `89567e2` — 처리방침 1.6·스토어 언어 한국어) 연결 → 지원 URL·설명 끝 링크 2개·처리방침 URL(편집 가능한 새 appInfo)을 caretable.kr 로 → '이 버전의 새로운 기능'(업데이트 이력 11-01·10-23 문장) → 심사 메모를 §2 로 교체. 스크린샷 6장과 심사 정보(연락처·데모 계정)는 1.0 에서 그대로 넘어왔다. **제출 전에 남은 것**: ① **데모 계정 데이터가 낡았다** — 끼니가 10-03~10-06 뿐이라 최근 14일이 0건(무료 리포트·오늘 화면이 빈다), 다음 진료 예정일 10-18 도 지났다 → 날짜를 당긴다(운영 DB 수정이라 사용자 승인) ② ~~샌드박스 구매 확인~~ ✅ 2026-11-10 11:05 사용자가 TestFlight(샌드박스)에서 구매(월간 → 연간) — Apple 알림으로 구독이 반영되고 스토어 원장(35장)에 그 Apple ID 의 거래 14건이 기록됐다(4,900·39,000 KRW, 결제·만료 시각 정상). 단 **데모 계정(회원 13)으로 로그인한 채** 사서 verify 는 409("다른 계정에서 구독한 이용권이에요")였다 — 그 Apple ID 의 구독이 10-13 에 회원 7 에 붙어 있어 구독은 회원 7 에 반영됐다(서버 32-3 설계대로, 데모 계정은 무료 그대로). **데모 계정으로 구매 시험을 하지 않는다**(심사관이 구매 화면을 봐야 해 무료여야 한다). verify 200 경로는 그 Apple ID 를 처음 쓴 계정(회원 7)으로 로그인해 '구매 복원'을 누르면 확인된다. 구매 코드는 심사를 통과한 빌드 11 과 같다(`git diff f00d81d 89567e2` 에 구매 파일 없음) ③ 헤더·검색 결과 이미지(10-23 단독 심사) 승인 여부 확인 후 선택. iPhone Duo 스크린샷은 넣지 않았다(선택 항목). ④ **다음 빌드(13)부터 '구독 해지·변경'이 앱 안 구독 관리 시트로 열린다**(2026-11-10 사용자 요청 — TestFlight 구독은 이것으로만 해지된다) → 1.0.1 은 그 빌드로 내는 것이 기본안이다. 아직 제출 전이라 버전 1.0.1 에 붙인 빌드를 12 → 13 으로 바꿀 수 있다(같은 `version`, EAS 가 빌드 번호를 올린다). 심사 메모의 'what changed' 에 한 줄 더한다.
+>
+> 2026-12-04 ④ 완료 — 빌드 13(앱 `435f90f`, EAS `dd0da113`, 업데이트 이력 12-04 '플러스 구독을 앱 안에서 바꿀 수 있어요') TestFlight `VALID` → ASC API 로 1.0.1 의 빌드를 12 → 13 으로 교체, '이 버전의 새로운 기능' 맨 앞에 같은 문장, 심사 메모에 구독 관리 줄(§2). 여전히 `PREPARE_FOR_SUBMISSION` — **남은 것은 ① 데모 계정 날짜 갱신과 ③ 헤더·검색 결과 이미지 선택, 그리고 제출**이다.
 
 ## 0. 거부 사유별 상태
 
@@ -48,7 +50,8 @@ Version 1.0.1 — what changed since 1.0
 - Privacy Policy 1.6 (in the app: 내 정보 > 동의 관리 > 개인정보 처리방침, and at https://caretable.kr/legal/privacy): we now keep a record of each Plus payment (date, amount, period, refund status). After account deletion this record is detached from the account, kept separately for 5 years as required by Korean e-commerce law, then destroyed.
 - The account deletion confirmation and the support page (내 정보 > 고객 지원) now state this retention period. The support page also explains how to request account deletion by email without the app.
 - The app's language metadata is now Korean (it was shown as English). No functional change.
-No changes to features, sign-in or the purchase flow.
+- Subscription management: 내 정보 > 이용권 > 구독 해지·변경 now opens Apple's in-app subscription management sheet (StoreKit) instead of linking out to Settings. Purchase and restore are unchanged.
+No other changes to features, sign-in or the purchase flow.
 
 Sources
 Every screen that shows health or medical information cites its sources as links — tap "출처" (Sources) to open the original document. My Info (profile circle at the top) > 근거와 출처 (Sources) lists every guideline and data source the app uses.
