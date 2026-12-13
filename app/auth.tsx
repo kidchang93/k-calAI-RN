@@ -76,7 +76,15 @@ export default function AuthScreen() {
   // 웹은 서버 콜백에서 /auth?code=…로 **전체 페이지 이동**해 돌아온다 (팝업이 아니다 —
   // 이유는 services/auth-api.ts의 startKakaoLogin 주석 참고). 마운트 시 쿼리에서 결과를 읽어
   // 로그인/가입을 잇는다. 네이티브에서는 consumeKakaoWebRedirect()가 항상 null이라 no-op이다.
+  // 이미 로그인한 상태에서는 소비하지 않는다 — 링크 하나로 지금 세션이 남의 계정으로 바뀌면 안 된다.
+  // 세션 복원(_layout)이 끝나 'unauthenticated'가 된 뒤에 돈다.
+  const isSignedOut = authState.status === 'unauthenticated';
+
   useEffect(() => {
+    if (!isSignedOut) {
+      return;
+    }
+
     let isActive = true;
 
     const resume = async () => {
@@ -135,7 +143,7 @@ export default function AuthScreen() {
     return () => {
       isActive = false;
     };
-  }, [applyKakaoStart]);
+  }, [applyKakaoStart, isSignedOut]);
 
   useEffect(() => {
     let isActive = true;

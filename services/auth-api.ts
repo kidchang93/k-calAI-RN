@@ -106,12 +106,20 @@ const KAKAO_ERROR_MESSAGES: Record<string, string> = {
 
 const KAKAO_FALLBACK_MESSAGE = '카카오 로그인에 실패했습니다. 잠시 후 다시 시도해주세요.';
 
+// 웹 카카오 로그인을 **이 탭에서** 시작했다는 표시(sessionStorage — 탭·오리진 단위). 표시 없이 들어온
+// `/auth?code=…`는 남이 보낸 링크다 — 받으면 그 사람 계정으로 로그인돼 내 건강 기록이 거기 쌓인다
+// (2026-12-13 보안 점검). 유효 시간은 서버 state TTL(api/auth_api.py STATE_TTL_MINUTES)과 같은 10분.
+const KAKAO_WEB_LOGIN_KEY = 'kakao-web-login-started';
+const KAKAO_WEB_LOGIN_TTL_MS = 10 * 60 * 1000;
+
 /**
  * 서버 콜백이 웹으로 되돌려준 결과(`/auth?code=…&is_new=…`)를 쿼리에서 읽는다.
  * 네이티브에서는 항상 `null`이다 (거기선 딥링크가 `openAuthSessionAsync`로 곧장 돌아온다).
  *
  * **1회용 코드가 주소창에 남지 않도록 즉시 지운다** — 새로고침 시 이미 소비된 코드로 재시도하면
  * 400이 난다.
+ *
+ * 이 탭에서 `startKakaoLogin`을 부른 적이 없으면(10분 안) 결과를 버리고 `null`이다 — 피싱 링크 방어.
  *
  * 실패(`error=…`)면 `startKakaoLogin`과 같은 예외를 던진다.
  */
@@ -128,6 +136,13 @@ export function consumeKakaoWebRedirect(): KakaoStartResult | null {
   }
 
   window.history.replaceState({}, '', window.location.pathname);
+
+  const startedAt = Number(window.sessionStorage.getItem(KAKAO_WEB_LOGIN_KEY));
+  window.sessionStorage.removeItem(KAKAO_WEB_LOGIN_KEY);
+
+  if (!startedAt || Date.now() - startedAt > KAKAO_WEB_LOGIN_TTL_MS) {
+    return null;
+  }
 
   return parseKakaoRedirect(`${window.location.origin}${window.location.pathname}${search}`);
 }
@@ -159,6 +174,7 @@ export async function startKakaoLogin(
     //
     // 돌아온 뒤에는 `consumeKakaoWebRedirect()` 가 쿼리에서 결과를 읽는다. 팝업 차단기에도
     // 걸리지 않는다.
+    window.sessionStorage.setItem(KAKAO_WEB_LOGIN_KEY, String(Date.now()));
     window.location.assign(startUrl);
 
     // 페이지가 떠나므로 이 Promise 는 resolve 되지 않는다 (호출부의 로딩 상태가 유지된다).

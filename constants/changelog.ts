@@ -27,6 +27,15 @@ export const CHANGE_TYPE_LABELS: Record<ChangeType, string> = {
 // 최신순(위가 최신). 새 릴리즈는 이 배열 맨 앞에 추가한다.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    // 처리방침 1.7 사전 공지 — 시행일은 constants/legal.ts PRIVACY_EFFECTIVE_DATE 와 같아야 한다.
+    date: '2026-12-13',
+    title: '개인정보 처리방침이 12월 20일부터 바뀌어요',
+    items: [
+      { type: 'notice', text: '보안을 위해 서버에 남는 접속 기록에 접속 IP 주소와 접속 일시가 포함된다는 점을 처리방침에 적었어요. 이 기록은 무단 접근과 과도한 요청을 막고 장애에 대응하는 데만 쓰고, 30일이 지나면 자동으로 지워요.' },
+      { type: 'notice', text: '바뀐 처리방침(1.7)은 12월 20일부터 적용돼요.' },
+    ],
+  },
+  {
     date: '2026-12-04',
     title: '플러스 구독을 앱 안에서 바꿀 수 있어요',
     items: [

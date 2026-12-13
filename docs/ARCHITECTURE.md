@@ -250,7 +250,7 @@ useAuthSession()      → useSyncExternalStore(subscribe, getSnapshot) → AuthS
 
 연동 코드는 **1회용·TTL 10분**입니다 (서버 `auth_service.LINK_CODE_TTL_MINUTES`). 요금제 목록은 가입 단계에 진입할 때만 `GET /api/plans`(무인증)로 읽고, 실패하면 번들 폴백(`FALLBACK_PLANS`)으로 그립니다 — 네트워크 오류로 가입이 막히면 안 됩니다.
 
-**웹:** `platform=web`으로 열면 서버가 같은 오리진의 `/auth?…`로 되돌립니다. 팝업이 결과를 부모 창에 넘기도록 `app/auth.tsx`가 마운트 시 `completeKakaoAuthSession()`(`WebBrowser.maybeCompleteAuthSession()`)을 호출합니다 (네이티브 no-op).
+**웹:** `platform=web`으로 열면 **전체 페이지 이동**으로 카카오에 갔다가 서버가 같은 오리진의 `/auth?…`로 되돌리고, `app/auth.tsx`가 `consumeKakaoWebRedirect()`로 쿼리를 읽어 로그인·가입을 잇습니다(팝업은 expo-web-browser 의 state 대조가 성립하지 않아 2026-07-14에 버렸다 — `startKakaoLogin` 주석). **이 탭에서 시작한 로그인의 결과만 받습니다**(2026-12-13 보안 점검): `startKakaoLogin`이 sessionStorage 에 시작 시각(`kakao-web-login-started`)을 남기고, 표시가 없거나 10분(서버 state TTL)이 지났으면 코드를 버립니다. 이미 로그인한 상태에서도 소비하지 않습니다. 그러지 않으면 공격자가 자기 연동 코드로 만든 `/auth?code=…` 링크 하나로 피해자를 **공격자 계정에** 로그인시켜, 피해자가 적는 건강 기록을 가져갈 수 있었습니다. 네이티브는 `openAuthSessionAsync`가 딥링크를 곧장 받아 이 경로를 타지 않습니다(`consumeKakaoWebRedirect()`가 null).
 
 ### 인증 — Apple 로그인 (iOS 전용, 2026-10-05)
 
