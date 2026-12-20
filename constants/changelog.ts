@@ -27,6 +27,14 @@ export const CHANGE_TYPE_LABELS: Record<ChangeType, string> = {
 // 최신순(위가 최신). 새 릴리즈는 이 배열 맨 앞에 추가한다.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-20',
+    title: '추천 메뉴의 나트륨 수치를 바로잡았어요',
+    items: [
+      { type: 'fixed', text: '한 끼 양이 아니라 100g 기준 값으로 적힌 음식이 추천에 섞여 나트륨이 실제보다 낮게 보이던 문제를 고쳤어요. 이제 한 끼 양을 알 수 없는 음식은 추천하지 않아요.' },
+      { type: 'notice', text: '오늘 이미 받은 추천은 그대로 보이고, 새로 받는 추천부터 바뀌어요.' },
+    ],
+  },
+  {
     // 처리방침 1.7 사전 공지 — 시행일은 constants/legal.ts PRIVACY_EFFECTIVE_DATE 와 같아야 한다.
     date: '2026-12-13',
     title: '개인정보 처리방침이 12월 20일부터 바뀌어요',
