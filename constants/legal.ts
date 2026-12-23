@@ -508,7 +508,7 @@ export const PRIVACY_POLICY: LegalDocument = {
         //   1.0 은 식단·체중 기록이 [내 정보]에 있다고 적었지만 2026-08-19 부터 진료 탭에 있다.
         //   고칠 수 있는 것: 식단(app/meals/index.tsx updateMeal), 진료 예정일·메모(visit-api setNextVisit).
         //   검사 수치·운동은 앱이 추가·삭제만 한다(lab-api·exercise-api — 검사 수치는 같은 날 같은 항목이면 서버가 덮어쓴다).
-        //   체중은 서버에 수정·삭제 라우트가 없다(api/health_api.py — POST·GET /api/weights 뿐).
+        //   체중은 값 수정만 된다(app/me/weights.tsx updateWeight, 2026-12-23) — 삭제 라우트는 없다. 본문 반영은 다음 개정 때.
         // 1.2: 탭 이름 '진료' → '돌아보기'(KCAL-44), 결제 내역 메뉴 숨김(KCAL-43).
         // 1.2 초안 수정(2026-10-05): 탭이 식단·케어·진료 셋으로 바뀌어 위치만 고쳤다 — 권리 내용은 같고
         //   시행 전 초안(EFFECTIVE_DATE 미정)이라 버전은 올리지 않는다. 진료 예정일·메모·검사 수치 →

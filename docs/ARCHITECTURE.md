@@ -27,7 +27,7 @@ k-calAI-RN/
 │   │   ├── _layout.tsx         # 인증 가드
 │   │   ├── profile.tsx         # 프로필 수정 (GET/PUT /api/me/profile)
 │   │   ├── goal.tsx            # 목표 수정 (GET/PUT /api/me/goal, 식단 탭 목표 줄에서도 진입)
-│   │   ├── weights.tsx         # 체중 기록 (POST/GET /api/weights)
+│   │   ├── weights.tsx         # 체중 기록·수정 (POST/GET /api/weights, PUT /api/weights/{id})
 │   │   ├── conditions.tsx      # 질병 정보 수정 (GET/PUT /api/me/conditions, 칩 + 메타 폴백)
 │   │   └── allergies.tsx       # 알러지 정보 수정 (GET/PUT /api/me/allergies, severity 보존)
 │   ├── plan.tsx                # 이용권 (P-04, 2026-10-06 — 내 정보 '이용권'에서 진입). 플러스면 지금 이용권·구독 해지·변경(구독을 판 스토어 — App Store·Google Play)·구매 복원·'끝나면', 무료면 플러스 알아보기 카드. 옛 토스 요금제는 LegacyTossPlan(토스 구독자에게만)
@@ -140,7 +140,7 @@ expo-router의 파일 기반 라우팅입니다. `app/` 하위 파일이 곧 경
 | `app/recommendations/index.tsx` | `/recommendations` | 식단 추천 (식단 탭 '지금' 칸에서 진입, 인증 가드 레이아웃) |
 | `app/me/profile.tsx` | `/me/profile` | 프로필 수정 (내 정보 탭에서 진입) |
 | `app/me/goal.tsx` | `/me/goal` | 목표 수정 (내 정보·식단 탭 목표 줄에서 진입) |
-| `app/me/weights.tsx` | `/me/weights` | 체중 기록 입력 + 최근 목록 |
+| `app/me/weights.tsx` | `/me/weights` | 체중 기록 입력 + 최근 목록(줄마다 값 수정) |
 | `app/me/conditions.tsx` | `/me/conditions` | 질병 정보 수정 (내 정보 탭에서 진입) |
 | `app/me/allergies.tsx` | `/me/allergies` | 알러지 정보 수정 (내 정보 탭에서 진입, 기존 severity 보존) |
 | `app/meals/index.tsx` | `/meals?date=YYYY-MM-DD` | 날짜별 끼니 기록 목록 + 삭제 + 인라인 수정 (식단 탭 채운 칸·케어 도장판에서 진입, 날짜 파라미터 유지) |

@@ -699,6 +699,16 @@ export async function createWeight(input: CreateWeightRequest): Promise<WeightLo
   return ensure(parseWeightLog(await readOk(response, '체중 저장 실패')));
 }
 
+export async function updateWeight(id: number, weightKg: number): Promise<WeightLog> {
+  const response = await apiFetch(`${HEALTH_API_URL}/weights/${id}`, {
+    method: 'PUT',
+    headers: JSON_HEADERS,
+    body: JSON.stringify({ weight_kg: weightKg }),
+  });
+
+  return ensure(parseWeightLog(await readOk(response, '체중 수정 실패')));
+}
+
 export async function getWeights(): Promise<WeightLog[]> {
   const response = await apiFetch(`${HEALTH_API_URL}/weights`);
 

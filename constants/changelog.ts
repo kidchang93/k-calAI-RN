@@ -27,6 +27,13 @@ export const CHANGE_TYPE_LABELS: Record<ChangeType, string> = {
 // 최신순(위가 최신). 새 릴리즈는 이 배열 맨 앞에 추가한다.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-23',
+    title: '잘못 적은 체중을 고칠 수 있어요',
+    items: [
+      { type: 'new', text: "케어 탭의 체중 › 관리에서 기록 옆 '수정'을 누르면 적어 둔 몸무게를 고칠 수 있어요. 잰 날짜는 그대로 남아요." },
+    ],
+  },
+  {
     date: '2026-12-20',
     title: '추천 메뉴의 나트륨 수치를 바로잡았어요',
     items: [
