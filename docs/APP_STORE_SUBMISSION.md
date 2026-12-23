@@ -18,6 +18,8 @@
 > 2026-12-04 ④ 완료 — 빌드 13(앱 `435f90f`, EAS `dd0da113`, 업데이트 이력 12-04 '플러스 구독을 앱 안에서 바꿀 수 있어요') TestFlight `VALID` → ASC API 로 1.0.1 의 빌드를 12 → 13 으로 교체, '이 버전의 새로운 기능' 맨 앞에 같은 문장, 심사 메모에 구독 관리 줄(§2). 여전히 `PREPARE_FOR_SUBMISSION` — **남은 것은 ① 데모 계정 날짜 갱신과 ③ 헤더·검색 결과 이미지 선택, 그리고 제출**이다.
 >
 > ✅ **2026-12-04 16:03 KST 1.0.1(빌드 13) 심사 제출 — `WAITING_FOR_REVIEW`**(ASC API: reviewSubmission 생성 → appStoreVersion 아이템 → `submitted:true`, 승인 후 자동 출시). 제출 전 ① 데모 계정(회원 13) 기록 날짜를 **59일 당겼다**(끼니 12-01~12-04·체중 11-14~12-03·검사 10-25~11-29·다음 진료 12-16 — 되돌리려면 같은 테이블에서 59일을 뺀다). 동의·목표·가입일은 그대로. 그리고 **데모 계정 로그인이 실패했다** — 운영 비밀번호가 ASC·`keys/appstore-demo.env` 값과 달랐다(10-06 이후 누가 바꿨는지는 모른다. 이메일은 세 곳이 같았다). 서버 `_hash_password` 로 ASC 값에 되돌리고 운영 API 로 로그인·무료 리포트(14일, 검사 5)·다음 진료·오늘 끼니 2·무료 이용권을 확인했다. **제출 전에는 날짜뿐 아니라 실제 로그인까지 확인한다.** ③ 헤더·검색 결과 이미지는 Chrome 의 ASC 세션이 풀려 있어 고르지 못했다(선택 항목 — 출시된 버전에서도 승인된 자산은 고를 수 있다).
+>
+> ✅ **2026-12-23 1.0.2(빌드 14, 앱 `5a31815` — 체중 기록 수정·처리방침 1.7) 심사 제출 — `WAITING_FOR_REVIEW`**(ASC API, 승인 후 자동 출시). 1.0.1 은 12-05 출시됐다. 제출 전 데모 계정(회원 13) 기록 날짜를 **19일 더 옮겼다**(끼니 12-20~12-23·체중 12-03~12-22·검사 11-13~12-18·다음 진료 2027-01-04). 로그인은 사용자가 직접 확인했다.
 
 ## 0. 거부 사유별 상태
 
@@ -48,12 +50,10 @@
 - Notes 칸에 아래를 붙인다.
 
 ```
-Version 1.0.1 — what changed since 1.0
-- Privacy Policy 1.6 (in the app: 내 정보 > 동의 관리 > 개인정보 처리방침, and at https://caretable.kr/legal/privacy): we now keep a record of each Plus payment (date, amount, period, refund status). After account deletion this record is detached from the account, kept separately for 5 years as required by Korean e-commerce law, then destroyed.
-- The account deletion confirmation and the support page (내 정보 > 고객 지원) now state this retention period. The support page also explains how to request account deletion by email without the app.
-- The app's language metadata is now Korean (it was shown as English). No functional change.
-- Subscription management: 내 정보 > 이용권 > 구독 해지·변경 now opens Apple's in-app subscription management sheet (StoreKit) instead of linking out to Settings. Purchase and restore are unchanged.
-No other changes to features, sign-in or the purchase flow.
+Version 1.0.2 — what changed since 1.0.1
+- Weight log: users can now correct a weight they typed by mistake (케어 tab > 체중 > 관리 > 수정). Only the value changes; the measurement date is kept.
+- Privacy Policy 1.7 (in the app: 내 정보 > 동의 관리 > 개인정보 처리방침, and at https://caretable.kr/legal/privacy): it now states that server access logs include the IP address and access time, used for security only and deleted after 30 days.
+No changes to sign-in or the purchase flow in the iOS app.
 
 Sources
 Every screen that shows health or medical information cites its sources as links — tap "출처" (Sources) to open the original document. My Info (profile circle at the top) > 근거와 출처 (Sources) lists every guideline and data source the app uses.
@@ -70,7 +70,7 @@ Third-party AI
 Food photo recognition uses Google Gemini. Before the first photo is sent, the app asks for explicit permission and names the provider and the data sent (the food photo; our server strips EXIF metadata such as location before forwarding it). Users who decline can still log meals by typing. Permission can be withdrawn in My Info > Consents. No account identifiers or health data are sent to Google.
 
 Account deletion
-My Info > Delete account. Personal data is deleted immediately and Sign in with Apple tokens are revoked. Plus payment records are handled as described above (Privacy Policy 1.6).
+My Info > Delete account. Personal data is deleted immediately and Sign in with Apple tokens are revoked. Plus payment records are detached from the account, kept separately for 5 years as required by Korean e-commerce law, then destroyed.
 
 Payments
 CareTable Plus is an auto-renewable subscription (monthly / yearly). In this iOS app it is sold only via In-App Purchase. Purchase screen: 내 정보 (My Info) > 이용권 > 플러스 알아보기 — the demo account is on the free plan so the purchase screen can be reviewed. Restore Purchases is on the same screen. Purchases are verified on our server with the App Store Server API. The web version does not sell Plus and does not link to any other payment method.
