@@ -20,6 +20,8 @@
 > ✅ **2026-12-04 16:03 KST 1.0.1(빌드 13) 심사 제출 — `WAITING_FOR_REVIEW`**(ASC API: reviewSubmission 생성 → appStoreVersion 아이템 → `submitted:true`, 승인 후 자동 출시). 제출 전 ① 데모 계정(회원 13) 기록 날짜를 **59일 당겼다**(끼니 12-01~12-04·체중 11-14~12-03·검사 10-25~11-29·다음 진료 12-16 — 되돌리려면 같은 테이블에서 59일을 뺀다). 동의·목표·가입일은 그대로. 그리고 **데모 계정 로그인이 실패했다** — 운영 비밀번호가 ASC·`keys/appstore-demo.env` 값과 달랐다(10-06 이후 누가 바꿨는지는 모른다. 이메일은 세 곳이 같았다). 서버 `_hash_password` 로 ASC 값에 되돌리고 운영 API 로 로그인·무료 리포트(14일, 검사 5)·다음 진료·오늘 끼니 2·무료 이용권을 확인했다. **제출 전에는 날짜뿐 아니라 실제 로그인까지 확인한다.** ③ 헤더·검색 결과 이미지는 Chrome 의 ASC 세션이 풀려 있어 고르지 못했다(선택 항목 — 출시된 버전에서도 승인된 자산은 고를 수 있다).
 >
 > ✅ **2026-12-23 1.0.2(빌드 14, 앱 `5a31815` — 체중 기록 수정·처리방침 1.7) 심사 제출 — `WAITING_FOR_REVIEW`**(ASC API, 승인 후 자동 출시). 1.0.1 은 12-05 출시됐다. 제출 전 데모 계정(회원 13) 기록 날짜를 **19일 더 옮겼다**(끼니 12-20~12-23·체중 12-03~12-22·검사 11-13~12-18·다음 진료 2027-01-04). 로그인은 사용자가 직접 확인했다.
+>
+> ✅ **2026-12-26 20:12 KST 1.0.3(빌드 15, 앱 `a623d51` — 체중 기록 삭제·처리방침 1.8) 심사 제출 — `WAITING_FOR_REVIEW`**(ASC API, 승인 후 자동 출시). 1.0.2 는 12-24 출시됐다. 데모 계정(회원 13) 날짜를 **3일 더 옮겼다**(끼니 12-23~12-26·체중 12-06~12-25·검사 11-16~12-21·다음 진료 2027-01-07).
 
 ## 0. 거부 사유별 상태
 
@@ -50,10 +52,10 @@
 - Notes 칸에 아래를 붙인다.
 
 ```
-Version 1.0.2 — what changed since 1.0.1
-- Weight log: users can now correct a weight they typed by mistake (케어 tab > 체중 > 관리 > 수정). Only the value changes; the measurement date is kept.
-- Privacy Policy 1.7 (in the app: 내 정보 > 동의 관리 > 개인정보 처리방침, and at https://caretable.kr/legal/privacy): it now states that server access logs include the IP address and access time, used for security only and deleted after 30 days.
-No changes to sign-in or the purchase flow in the iOS app.
+Version 1.0.3 — what changed since 1.0.2
+- Weight log: users can now delete a weight entry (케어 tab > 체중 > 관리 > 수정 > 삭제, with a confirmation dialog). Editing was added in 1.0.2.
+- Privacy Policy 1.8, effective January 2, 2027 (in the app: 내 정보 > 동의 관리 > 개인정보 처리방침, and at https://caretable.kr/legal/privacy): it now says weight entries can be corrected and deleted in the app. The data we collect and why we use it are unchanged.
+No changes to sign-in or the purchase flow.
 
 Sources
 Every screen that shows health or medical information cites its sources as links — tap "출처" (Sources) to open the original document. My Info (profile circle at the top) > 근거와 출처 (Sources) lists every guideline and data source the app uses.
