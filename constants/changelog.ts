@@ -27,6 +27,16 @@ export const CHANGE_TYPE_LABELS: Record<ChangeType, string> = {
 // 최신순(위가 최신). 새 릴리즈는 이 배열 맨 앞에 추가한다.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    // 처리방침 1.8 사전 공지 — 시행일은 constants/legal.ts PRIVACY_EFFECTIVE_DATE 와 같아야 한다.
+    date: '2026-12-26',
+    title: '체중 기록을 지울 수 있어요',
+    items: [
+      { type: 'new', text: "케어 탭의 체중 › 관리에서 기록 옆 '수정'을 누르면 '삭제'가 보여요. 지운 기록은 되돌릴 수 없어요." },
+      { type: 'improved', text: '체중을 고치거나 지우지 못했을 때, 고치던 기록 바로 아래에서 이유를 볼 수 있어요.' },
+      { type: 'notice', text: '개인정보 처리방침이 1월 2일부터 1.8로 바뀌어요. 체중 기록도 화면에서 직접 고치고 지울 수 있다는 내용으로 고쳤고, 받는 정보와 쓰는 목적은 그대로예요.' },
+    ],
+  },
+  {
     date: '2026-12-23',
     title: '잘못 적은 체중을 고칠 수 있어요',
     items: [

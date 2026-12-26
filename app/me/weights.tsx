@@ -8,8 +8,15 @@ import { ErrorBanner } from '@/components/error-banner';
 import { LoadingState } from '@/components/loading-state';
 import { Screen } from '@/components/screen';
 import { DISPLAY_FONT } from '@/constants/typography';
+import { confirmDialog } from '@/services/dialog';
 import { formatMeasuredAt } from '@/services/format';
-import { createWeight, getWeights, updateWeight, WeightLog } from '@/services/health-api';
+import {
+  createWeight,
+  deleteWeight,
+  getWeights,
+  updateWeight,
+  WeightLog,
+} from '@/services/health-api';
 
 // 최근 기록만 보여준다. 그래프는 케어 탭에 있다 — 이 화면의 범위가 아니다.
 const RECENT_LIMIT = 30;
@@ -95,6 +102,37 @@ export default function WeightsScreen() {
     }
   };
 
+  const remove = async (log: WeightLog) => {
+    const confirmed = await confirmDialog({
+      title: '기록 삭제',
+      message: `${formatMeasuredAt(log.measured_at)} ${log.weight_kg.toLocaleString()} kg 기록을 삭제할까요? 되돌릴 수 없어요.`,
+      confirmLabel: '삭제',
+      destructive: true,
+    });
+
+    if (!confirmed) {
+      return;
+    }
+
+    setIsSaving(true);
+    setErrorMessage(null);
+
+    try {
+      await deleteWeight(log.id);
+      const remaining = weights.filter((item) => item.id !== log.id);
+      setWeights(remaining);
+      // 위 입력칸이 지운 값에서 시작하지 않게 맞춘다. 사용자가 이미 바꿔 적은 값은 덮지 않는다.
+      if (weights[0]?.id === log.id && weight === log.weight_kg) {
+        setWeightText(remaining.length > 0 ? String(remaining[0].weight_kg) : '');
+      }
+      setEditingId(null);
+    } catch (error) {
+      setErrorMessage(error instanceof Error ? error.message : '알 수 없는 오류가 발생했습니다.');
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
   return (
     <Screen
       footer={
@@ -145,7 +183,7 @@ export default function WeightsScreen() {
         ) : null}
       </View>
 
-      {errorMessage ? (
+      {errorMessage && editingId === null ? (
         <ErrorBanner message={errorMessage} onRetry={() => void loadWeights()} />
       ) : null}
 
@@ -167,7 +205,15 @@ export default function WeightsScreen() {
             if (log.id === editingId) {
               return (
                 <View key={log.id} style={styles.editRow}>
-                  <Text style={styles.editDate}>{measuredAt}</Text>
+                  <View style={styles.editHead}>
+                    <Text style={styles.editDate}>{measuredAt}</Text>
+                    <RowButton
+                      accessibilityLabel={`${measuredAt} 기록 삭제`}
+                      disabled={isSaving}
+                      label="삭제"
+                      onPress={() => void remove(log)}
+                    />
+                  </View>
                   <View style={styles.editControls}>
                     <TextInput
                       accessibilityLabel={`${measuredAt} 몸무게 고치기(킬로그램)`}
@@ -191,6 +237,14 @@ export default function WeightsScreen() {
                       onPress={() => void saveEdit(log.id)}
                     />
                   </View>
+                  {/* 목록 아래쪽을 고칠 때도 보이게 그 줄에 띄운다. */}
+                  {errorMessage ? (
+                    <ErrorBanner
+                      actionLabel="확인"
+                      message={errorMessage}
+                      onRetry={() => setErrorMessage(null)}
+                    />
+                  ) : null}
                 </View>
               );
             }
@@ -219,7 +273,8 @@ export default function WeightsScreen() {
       </View>
 
       <Text style={styles.notice}>
-        변화는 색 없이 숫자로만 보여 드려요. 잘못 적은 값은 기록 옆의 수정을 눌러 고칠 수 있어요.
+        변화는 색 없이 숫자로만 보여 드려요. 잘못 적은 값은 기록 옆의 수정을 눌러 고치거나
+        지울 수 있어요.
       </Text>
     </Screen>
   );
@@ -316,6 +371,11 @@ const styles = StyleSheet.create({
   editDate: {
     color: '#5c5b57',
     fontSize: 15,
+  },
+  editHead: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
   },
   editInput: {
     backgroundColor: '#eef7f5',

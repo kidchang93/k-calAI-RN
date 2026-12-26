@@ -709,6 +709,12 @@ export async function updateWeight(id: number, weightKg: number): Promise<Weight
   return ensure(parseWeightLog(await readOk(response, '체중 수정 실패')));
 }
 
+export async function deleteWeight(id: number): Promise<void> {
+  const response = await apiFetch(`${HEALTH_API_URL}/weights/${id}`, { method: 'DELETE' });
+
+  await ensureOk(response, '체중 삭제 실패');
+}
+
 export async function getWeights(): Promise<WeightLog[]> {
   const response = await apiFetch(`${HEALTH_API_URL}/weights`);
 
